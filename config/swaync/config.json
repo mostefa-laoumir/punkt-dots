@@ -1,0 +1,143 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "cssPriority": "user",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "layer-shell": true,
+  "control-center-layer": "overlay",
+  "control-center-positionX": "right",
+  "control-center-positionY": "top",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 0,
+  "control-center-width": 400,
+  "fit-to-screen": true,
+  "notification-window-width": 380,
+  "notification-icon-size": 28,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 160,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "timeout": 6,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "keyboard-shortcuts": true,
+  "image-visibility": "never",
+  "transition-time": 150,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+  "relative-timestamps": true,
+  "text-empty": "NOTHING NEW",
+  "widgets": [
+    "label",
+    "buttons-grid",
+    "volume",
+    "backlight",
+    "mpris",
+    "buttons-grid#quick",
+    "title",
+    "notifications"
+  ],
+  "widget-config": {
+    "label": {
+      "text": "CONTROL",
+      "max-lines": 1
+    },
+    "buttons-grid": {
+      "buttons-per-row": 2,
+      "actions": [
+        {
+          "label": "WI-FI",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh wifi",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh wifi status"
+        },
+        {
+          "label": "BLUETOOTH",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh bt",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh bt status"
+        },
+        {
+          "label": "NIGHT LIGHT",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh night",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh night status"
+        },
+        {
+          "label": "SILENT",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh silent",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh silent status"
+        },
+        {
+          "label": "KEEP AWAKE",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh awake",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh awake status"
+        },
+        {
+          "label": "MIC MUTED",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh mic",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh mic status"
+        },
+        {
+          "label": "AIRPLANE",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh airplane",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh airplane status"
+        },
+        {
+          "label": "GAME MODE",
+          "type": "toggle",
+          "command": "$HOME/.config/punkt/scripts/toggle.sh game",
+          "update-command": "$HOME/.config/punkt/scripts/toggle.sh game status"
+        }
+      ]
+    },
+    "volume": {
+      "label": "VOLUME",
+      "show-per-app": false
+    },
+    "backlight": {
+      "label": "SCREEN",
+      "device": "nvidia_0",
+      "min": 5
+    },
+    "mpris": {
+      "show-album-art": "never",
+      "autohide": true
+    },
+    "buttons-grid#quick": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "SHOT",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; $HOME/.config/hypr/scripts/ScreenShot.sh --swappy'"
+        },
+        {
+          "label": "RECORD",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; $HOME/.config/punkt/scripts/record.sh'"
+        },
+        {
+          "label": "COLOUR",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; $HOME/.config/punkt/scripts/pick-colour.sh'"
+        },
+        {
+          "label": "THEME",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; $HOME/.config/punkt/scripts/theme.sh toggle'"
+        }
+      ]
+    },
+    "title": {
+      "text": "NOTIFICATIONS",
+      "clear-all-button": true,
+      "button-text": "CLEAR ALL"
+    }
+  }
+}

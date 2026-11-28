@@ -1,0 +1,278 @@
+// Punkt bar. Generated once by hand; edit freely.
+{
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "passthrough": false,
+  "height": 34,
+  "spacing": 0,
+  "fixed-center": true,
+  "ipc": true,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "modules-left": [
+    "custom/actions",
+    "custom/ws1",
+    "custom/ws2",
+    "custom/ws3",
+    "custom/ws4",
+    "custom/ws5",
+    "custom/ws6",
+    "custom/ws7",
+    "custom/ws8",
+    "custom/ws9",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/date",
+    "mpris"
+  ],
+  "modules-right": [
+    "custom/rec",
+    "pulseaudio",
+    "backlight",
+    "network",
+    "bluetooth",
+    "battery",
+    "group/tray",
+    "custom/notifications",
+    "custom/power"
+  ],
+  "custom/actions": {
+    "format": "::",
+    "tooltip-format": "Actions menu (Super + X)",
+    "on-click": "$HOME/.config/punkt/scripts/actions.sh"
+  },
+  "hyprland/window": {
+    "format": "{class}",
+    "separate-outputs": true,
+    "rewrite": {
+      "^$": "desktop"
+    },
+    "tooltip": false,
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "interval": 10,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#e0261c'><b>{}</b></span>"
+      }
+    },
+    "on-click": "$HOME/.config/punkt/scripts/calendar.sh"
+  },
+  "custom/date": {
+    "exec": "date '+%a %d %b' | tr a-z A-Z",
+    "interval": 60,
+    "tooltip": false,
+    "on-click": "$HOME/.config/punkt/scripts/calendar.sh"
+  },
+  "mpris": {
+    "format": "{status_icon}  {dynamic}",
+    "dynamic-order": [
+      "title",
+      "artist"
+    ],
+    "dynamic-len": 30,
+    "status-icons": {
+      "playing": "",
+      "paused": "",
+      "stopped": ""
+    },
+    "tooltip-format": "{title}\n{artist}\nClick: play/pause. Scroll: next/previous.",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+  "custom/rec": {
+    "exec": "$HOME/.config/punkt/scripts/rec-status.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "on-click": "$HOME/.config/punkt/scripts/record.sh stop"
+  },
+  "pulseaudio": {
+    "format": "VOL <span color='#ededed'>{volume}</span>",
+    "format-muted": "VOL <span color='#ededed'>OFF</span>",
+    "format-bluetooth": "VOL <span color='#ededed'>{volume}</span>",
+    "scroll-step": 5,
+    "max-volume": 150,
+    "tooltip-format": "{desc}\nScroll: volume. Click: mute. Right-click: mixer.",
+    "on-click": "pamixer -t",
+    "on-click-right": "pavucontrol"
+  },
+  "backlight": {
+    "format": "BRI <span color='#ededed'>{percent}</span>",
+    "tooltip-format": "Scroll to change screen brightness.",
+    "on-scroll-up": "$HOME/.config/hypr/scripts/Brightness.sh --inc",
+    "on-scroll-down": "$HOME/.config/hypr/scripts/Brightness.sh --dec",
+    "smooth-scrolling-threshold": 1
+  },
+  "network": {
+    "format-wifi": "NET <span color='#ededed'>{essid:.14}</span>",
+    "format-ethernet": "NET <span color='#ededed'>WIRED</span>",
+    "format-linked": "NET <span color='#ededed'>NO IP</span>",
+    "format-disconnected": "NET <span color='#ededed'>OFF</span>",
+    "format-disabled": "NET <span color='#ededed'>OFF</span>",
+    "interval": 10,
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}\nClick to pick a network.",
+    "tooltip-format": "{ifname}  {ipaddr}\nClick to pick a network.",
+    "tooltip-format-disconnected": "Not connected. Click to pick a network.",
+    "on-click": "$HOME/.config/punkt/scripts/wifi.sh",
+    "on-click-right": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "BT <span color='#ededed'>ON</span>",
+    "format-off": "BT <span color='#ededed'>OFF</span>",
+    "format-disabled": "BT <span color='#ededed'>OFF</span>",
+    "format-connected": "BT <span color='#ededed'>{num_connections}</span>",
+    "tooltip-format": "Bluetooth on. Click to pick a device.",
+    "tooltip-format-off": "Bluetooth off. Click to turn it on.",
+    "tooltip-format-connected": "{device_enumerate}\nClick to pick a device.",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "$HOME/.config/punkt/scripts/bluetooth.sh",
+    "on-click-right": "blueman-manager"
+  },
+  "battery": {
+    "bat": "BAT1",
+    "interval": 30,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "BAT <span color='#ededed'>{capacity}</span>",
+    "format-charging": "BAT <span color='#ededed'>{capacity}+</span>",
+    "format-plugged": "BAT <span color='#ededed'>{capacity}+</span>",
+    "tooltip-format": "{timeTo}\n{power:.1f} W"
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 10
+  },
+  "custom/notifications": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "escape": true,
+    "format": "{icon}{text}",
+    "format-icons": {
+      "none": "",
+      "notification": "",
+      "inhibited-none": "",
+      "inhibited-notification": "",
+      "dnd-none": "Z ",
+      "dnd-notification": "Z ",
+      "dnd-inhibited-none": "Z ",
+      "dnd-inhibited-notification": "Z "
+    },
+    "tooltip-format": "Click: control centre. Right-click: silent mode.",
+    "on-click": "sleep 0.1 && swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+  "custom/power": {
+    "format": "●",
+    "tooltip-format": "Power menu",
+    "on-click": "$HOME/.config/hypr/scripts/Wlogout.sh"
+  },
+  "custom/ws1": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 1",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 1",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws2": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 2",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 2",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws3": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 3",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 3",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws4": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 4",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 4",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws5": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 5",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 5",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws6": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 6",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 6",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws7": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 7",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 7",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws8": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 8",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 8",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "custom/ws9": {
+    "exec": "$HOME/.config/punkt/scripts/ws-get.sh 9",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "$HOME/.config/punkt/scripts/ws-go.sh 9",
+    "on-scroll-up": "$HOME/.config/punkt/scripts/ws-go.sh prev",
+    "on-scroll-down": "$HOME/.config/punkt/scripts/ws-go.sh next"
+  },
+  "group/tray": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 200,
+      "click-to-reveal": true,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/tray-toggle",
+      "tray"
+    ]
+  },
+  "custom/tray-toggle": {
+    "format": "+",
+    "tooltip-format": "Background apps. Click to show or hide."
+  }
+}

@@ -1,0 +1,143 @@
+/* Punkt - black, white, one red, dot-matrix input. */
+
+* {
+    bg:    #000000;
+    fg:    #ededed;
+    dim:   #8b8b8b;
+    line:  #2a2a2a;
+    red:   #e0261c;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Space Grotesk Medium 13";
+    border-color:     @line;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            620px;
+    padding:          26px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @fg;
+    border-radius:    20px;
+}
+
+mainbox {
+    spacing:  14px;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    spacing:      16px;
+    padding:      0px 0px 16px 0px;
+    border:       0px 0px 1px 0px;
+    border-color: @line;
+    children:     [ "prompt", "entry" ];
+}
+
+prompt {
+    font:           "JetBrainsMono Nerd Font Medium 9";
+    text-color:     @dim;
+    vertical-align: 0.75;
+}
+
+entry {
+    font:              "Doto Black 26";
+    text-color:        @fg;
+    cursor-color:      @red;
+    cursor-width:      3px;
+    placeholder:       "";
+    placeholder-color: @line;
+    vertical-align:    0.5;
+}
+
+textbox-prompt-colon, case-indicator, num-rows, num-filtered-rows, textbox-num-sep {
+    enabled: false;
+}
+
+message {
+    padding:       10px 14px;
+    border:        1px;
+    border-color:  @line;
+    border-radius: 12px;
+}
+
+textbox {
+    font:       "JetBrainsMono Nerd Font 10";
+    text-color: @dim;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    spacing:      2px;
+    cycle:        true;
+    dynamic:      true;
+    fixed-height: false;
+    scrollbar:    false;
+    border:       0px;
+}
+
+element {
+    padding:       9px 14px;
+    spacing:       12px;
+    border-radius: 9px;
+    cursor:        pointer;
+}
+
+element normal.normal, element alternate.normal,
+element normal.urgent, element alternate.urgent,
+element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element normal.active, element alternate.active {
+    text-color: @red;
+}
+
+element selected.normal, element selected.urgent, element selected.active {
+    background-color: @fg;
+    text-color:       @bg;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+    tab-stops:        [ 360px ];
+}
+
+element-icon {
+    background-color: transparent;
+    size:             0px;
+}
+
+mode-switcher {
+    spacing: 8px;
+}
+
+button {
+    font:          "JetBrainsMono Nerd Font Medium 9";
+    padding:       6px 12px;
+    border:        1px;
+    border-color:  @line;
+    border-radius: 99px;
+    text-color:    @dim;
+}
+
+button selected {
+    background-color: @fg;
+    border-color:     @fg;
+    text-color:       @bg;
+}
+
+error-message {
+    padding:          20px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @red;
+    border-radius:    20px;
+}

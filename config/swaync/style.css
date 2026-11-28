@@ -1,0 +1,147 @@
+/* Punkt control centre and notifications. swaync runs with ignore-gtk-theme,
+ * so everything visible is defined here. */
+
+* {
+    all: unset;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ededed;
+}
+
+.blank-window, .floating-notifications, .floating-notifications.background { background: transparent; }
+
+/* ---- panel ---- */
+.control-center {
+    background: #000000;
+    border: 1px solid #ededed;
+    border-radius: 20px;
+    padding: 16px;
+}
+.control-center-list, .control-center .notification-row { background: transparent; }
+.control-center-list-placeholder { color: #8b8b8b; font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 2px; }
+
+/* ---- a notification ---- */
+.notification-row { outline: none; margin: 0; padding: 0; }
+.notification-row .notification-background { padding: 4px 0; }
+.floating-notifications .notification-row .notification-background { padding: 8px 10px 0 10px; }
+.notification {
+    background: #000000;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 0;
+}
+.floating-notifications .notification { border-color: #ededed; }
+.notification.critical { border-color: #e0261c; }
+.notification-default-action { padding: 10px 14px; border-radius: 14px; }
+.notification-default-action:hover { background: #0c0c0c; }
+.notification-content { padding: 0; }
+.image, .app-icon { margin-right: 12px; -gtk-icon-size: 28px; }
+/* red dot + title, like the preview */
+.summary {
+    font-weight: 600; color: #ededed;
+    padding-left: 15px;
+    background-image: radial-gradient(circle, #e0261c 3px, transparent 3.6px);
+    background-size: 8px 8px; background-repeat: no-repeat; background-position: left center;
+}
+.time { font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1px; color: #8b8b8b; margin-left: 10px; }
+.body { color: #8b8b8b; padding-left: 15px; }
+.body-image { margin-top: 8px; border-radius: 8px; }
+
+.close-button {
+    min-width: 20px; min-height: 20px;
+    margin: 6px;
+    border-radius: 10px;
+    background: transparent;
+    color: #8b8b8b;
+}
+.close-button:hover { background: #e0261c; color: #000000; }
+
+.notification-action {
+    margin: 0 4px 10px 4px;
+    padding: 3px 10px;
+    border: 1px solid #2a2a2a;
+    border-radius: 99px;
+}
+.notification-action:first-child { margin-left: 14px; }
+.notification-action:last-child { margin-right: 14px; }
+.notification-action label { font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px; color: #8b8b8b; }
+.notification-action:hover { background: #ededed; border-color: #ededed; }
+.notification-action:hover label { color: #000000; }
+
+.notification-group-headers, .notification-group-buttons { padding: 4px 6px; }
+.notification-group-icon { -gtk-icon-size: 16px; margin-right: 8px; }
+.notification-group-header { font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px; color: #8b8b8b; }
+.notification-group-buttons button { padding: 3px 10px; margin-left: 6px; border: 1px solid #2a2a2a; border-radius: 99px; }
+.notification-group-buttons button:hover { background: #ededed; }
+.notification-group-buttons button:hover * { color: #000000; }
+
+/* progress (apps that send a value) */
+progressbar { margin-top: 8px; }
+progressbar trough { min-height: 3px; border-radius: 2px; background: #2a2a2a; }
+progressbar progress { min-height: 3px; border-radius: 2px; background: #ededed; }
+
+/* ---- widgets ---- */
+.widget-label { margin: 2px 4px 10px 4px; }
+.widget-label > label, .widget-title > label {
+    font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 2px; color: #8b8b8b;
+}
+.widget-title { margin: 14px 4px 6px 4px; }
+.widget-title > button {
+    padding: 4px 12px;
+    border: 1px solid #2a2a2a; border-radius: 99px;
+    font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px;
+}
+.widget-title > button label { font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px; }
+.widget-title > button:hover { background: #ededed; border-color: #ededed; }
+.widget-title > button:hover label { color: #000000; }
+
+.widget-buttons-grid { margin: 0 0 8px 0; }
+.widget-buttons-grid flowboxchild { padding: 3px; }
+.widget-buttons-grid flowboxchild > button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid #2a2a2a;
+    border-radius: 99px;
+    background: #000000;
+}
+.widget-buttons-grid flowboxchild > button label {
+    font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px; color: #8b8b8b;
+}
+.widget-buttons-grid flowboxchild > button:hover { border-color: #ededed; }
+.widget-buttons-grid flowboxchild > button:hover label { color: #ededed; }
+.widget-buttons-grid flowboxchild > button.toggle:checked,
+.widget-buttons-grid flowboxchild > button.active { background: #ededed; border-color: #ededed; }
+.widget-buttons-grid flowboxchild > button.toggle:checked label,
+.widget-buttons-grid flowboxchild > button.active label { color: #000000; font-weight: 800; }
+
+.widget-volume, .widget-backlight { margin: 2px 4px; padding: 6px 0; }
+.widget-volume label, .widget-backlight label {
+    font-family: "JetBrainsMono Nerd Font"; font-size: 10px; letter-spacing: 1.5px; color: #8b8b8b;
+    min-width: 70px;
+}
+scale { min-height: 18px; }
+scale trough { min-height: 2px; border-radius: 1px; background: #2a2a2a; margin: 0 9px; }
+scale highlight { min-height: 2px; border-radius: 1px; background: #ededed; }
+scale slider { min-width: 14px; min-height: 14px; margin: -7px; border-radius: 7px; background: #ededed; }
+scale slider:hover { background: #e0261c; }
+
+.widget-mpris { margin: 6px 0; }
+.widget-mpris .widget-mpris-player { border: 1px solid #2a2a2a; border-radius: 14px; background: #000000; }
+.widget-mpris .widget-mpris-player .mpris-background { opacity: 0; }
+.widget-mpris .widget-mpris-player .mpris-overlay { padding: 12px 14px; background: transparent; }
+.widget-mpris-title { font-weight: 600; }
+.widget-mpris-subtitle { color: #8b8b8b; }
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button {
+    min-width: 30px; min-height: 30px; margin: 8px 3px 0 3px;
+    border: 1px solid #2a2a2a; border-radius: 15px; -gtk-icon-size: 14px;
+}
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover { background: #ededed; color: #000000; border-color: #ededed; }
+.widget-mpris > box > button { min-width: 22px; margin: 0 2px; color: #8b8b8b; -gtk-icon-size: 12px; }
+.widget-mpris > box > button:hover { color: #ededed; }
+.widget-mpris > box > button:disabled { opacity: 0.25; }
+
+scrollbar slider { min-width: 3px; border-radius: 2px; background: #2a2a2a; }
+
+/* ---- the volume / brightness pill (punkt/scripts/osd.sh) ---- */
+.notification-row .notification.low .summary { font-family: "JetBrainsMono Nerd Font"; font-size: 11px; letter-spacing: 1px; }

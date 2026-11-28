@@ -1,0 +1,131 @@
+/* Punkt bar: three black pills. Labels dim, values white, one red. */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #8b8b8b;
+}
+
+.modules-left, .modules-center, .modules-right {
+    background: #000000;
+    border: 1px solid #2a2a2a;
+    border-radius: 17px;
+    padding: 0 8px;
+}
+
+#custom-actions, #window, #clock, #custom-date, #mpris, #custom-rec, #pulseaudio, #backlight,
+#network, #bluetooth, #battery, #tray, #custom-notifications, #custom-power {
+    padding: 0 9px;
+    letter-spacing: 1.5px;
+}
+
+#custom-actions {
+    color: #ededed;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0;
+    padding: 0 8px 0 10px;
+}
+#custom-actions:hover, #pulseaudio:hover, #backlight:hover, #network:hover, #bluetooth:hover,
+#clock:hover, #custom-date:hover, #mpris:hover { color: #ededed; }
+
+/* workspace dots (one module each, see punkt/scripts/ws-daemon.py) */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4, #custom-ws5,
+#custom-ws6, #custom-ws7, #custom-ws8, #custom-ws9 {
+    font-size: 1px;
+    color: transparent;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 12px 5px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid #5a5a5a;
+    background: transparent;
+    transition: all 120ms ease;
+}
+#custom-ws1.occupied, #custom-ws2.occupied, #custom-ws3.occupied, #custom-ws4.occupied, #custom-ws5.occupied,
+#custom-ws6.occupied, #custom-ws7.occupied, #custom-ws8.occupied, #custom-ws9.occupied {
+    background: #ededed;
+    border-color: #ededed;
+}
+#custom-ws1.visible, #custom-ws2.visible, #custom-ws3.visible, #custom-ws4.visible, #custom-ws5.visible,
+#custom-ws6.visible, #custom-ws7.visible, #custom-ws8.visible, #custom-ws9.visible {
+    background: #ededed;
+    border-color: #ededed;
+    min-width: 16px;
+}
+#custom-ws1.focused, #custom-ws2.focused, #custom-ws3.focused, #custom-ws4.focused, #custom-ws5.focused,
+#custom-ws6.focused, #custom-ws7.focused, #custom-ws8.focused, #custom-ws9.focused {
+    background: #e0261c;
+    border-color: #e0261c;
+    min-width: 22px;
+}
+
+#window { padding-left: 12px; letter-spacing: 0; }
+
+#clock {
+    font-family: "Doto";
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #ededed;
+    padding-right: 4px;
+}
+#mpris { color: #ededed; border-left: 1px solid #2a2a2a; margin: 8px 0 8px 4px; padding-left: 14px; }
+#mpris.paused { color: #8b8b8b; }
+
+#custom-rec.on { color: #000000; background: #e0261c; border-radius: 9px; margin: 8px 4px; padding: 0 8px; font-weight: 800; }
+
+#battery.warning:not(.charging) { color: #ededed; }
+#battery.critical:not(.charging) { color: #e0261c; }
+
+#tray { padding: 0 6px; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+#custom-notifications { color: #8b8b8b; }
+#custom-notifications.notification, #custom-notifications.dnd-notification,
+#custom-notifications.inhibited-notification, #custom-notifications.dnd-inhibited-notification {
+    color: #000000;
+    background: #ededed;
+    border-radius: 9px;
+    margin: 8px 4px;
+    padding: 0 7px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+#custom-power {
+    color: #e0261c;
+    font-size: 12px;
+    letter-spacing: 0;
+    padding: 0 8px 0 6px;
+}
+
+tooltip {
+    background: #000000;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+}
+tooltip label {
+    color: #ededed;
+    padding: 4px 6px;
+    letter-spacing: 0;
+}
+
+menu { background: #000000; border: 1px solid #2a2a2a; border-radius: 10px; color: #ededed; padding: 4px; }
+menu menuitem { padding: 4px 8px; border-radius: 6px; }
+menu menuitem:hover { background: #ededed; color: #000000; }
+
+/* tray lives in a drawer: click the + to show the background-app icons */
+#custom-tray-toggle { padding: 0 9px; color: #8b8b8b; font-weight: 800; letter-spacing: 0; }
+#custom-tray-toggle:hover { color: #ededed; }

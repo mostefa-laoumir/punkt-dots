@@ -1,0 +1,22 @@
+/* Punkt. The JaKooLit original is in ~/.config/rice-backup-20261128/rofi/.
+ * Every config-*.rasi here imports this file, so all menus share the look. */
+
+configuration {
+    modi:                "drun,run,window,filebrowser";
+    show-icons:          false;
+    display-drun:        "RUN";
+    display-run:         "CMD";
+    display-window:      "WIN";
+    display-filebrowser: "FILE";
+    display-dmenu:       "PICK";
+    drun-display-format: "{name}";
+    drun-match-fields:   "name,generic,exec";
+    sort:                true;
+    sorting-method:      "fzf";
+    window-format:       "{c}   {t}";
+    hover-select:        true;
+    me-select-entry:     "";
+    me-accept-entry:     "MousePrimary";
+}
+
+@theme "~/.config/rofi/themes/punkt.rasi"

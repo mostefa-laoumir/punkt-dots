@@ -1,0 +1,47 @@
+/* Punkt power menu. The letter in each circle is also its key. */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 500;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    background-color: rgba(0, 0, 0, 0.88);
+}
+
+button {
+    color: #8b8b8b;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 185px;
+    letter-spacing: 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 150px 150px;
+}
+
+button:hover, button:focus, button:active {
+    color: #ededed;
+    background-color: transparent;
+}
+
+#lock      { background-image: url("icons/punkt/lock.png"); }
+#logout    { background-image: url("icons/punkt/logout.png"); }
+#suspend   { background-image: url("icons/punkt/suspend.png"); }
+#hibernate { background-image: url("icons/punkt/hibernate.png"); }
+#reboot    { background-image: url("icons/punkt/reboot.png"); }
+#shutdown  { background-image: url("icons/punkt/shutdown.png"); }
+
+#lock:hover,      #lock:focus      { background-image: url("icons/punkt/lock-on.png"); }
+#logout:hover,    #logout:focus    { background-image: url("icons/punkt/logout-on.png"); }
+#suspend:hover,   #suspend:focus   { background-image: url("icons/punkt/suspend-on.png"); }
+#hibernate:hover, #hibernate:focus { background-image: url("icons/punkt/hibernate-on.png"); }
+#reboot:hover,    #reboot:focus    { background-image: url("icons/punkt/reboot-on.png"); }
+#shutdown:hover,  #shutdown:focus  { background-image: url("icons/punkt/shutdown-on.png"); }
